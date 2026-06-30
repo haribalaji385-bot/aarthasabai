@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ஆர்த்தசபை — தமிழின் தொன்மையை தலைமுறைக்கு</title>
+<meta name="description" content="புறநானூறு, சிலப்பதிகாரம், திருக்குறள், திருமந்திரம் மற்றும் சங்க இலக்கியங்களை எளிய முறையில் அனைவருக்கும் கற்பிக்கும் இணைய தளம்.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;600;700;800;900&family=Noto+Sans+Tamil:wght@300;400;500;600;700&family=Tiro+Tamil&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+:root{
+  --gold:#D4A017;
+  --gold-soft:#E6BE5C;
+  --brown:#5C4033;
+  --brown-deep:#3C2A20;
+  --warm-white:#FDFBF6;
+  --beige:#F8F3EA;
+  --stone:#8D8D8D;
+  --text:#222222;
+  --radius:20px;
+}
+[data-theme="dark"]{
+  --warm-white:#15110D;
+  --beige:#1E1812;
+  --text:#EFE7DA;
+  --stone:#9A9690;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--warm-white);
+  color:var(--text);
+  font-family:'Noto Sans Tamil','Catamaran',sans-serif;
+  overflow-x:hidden;
+  transition:background .5s ease,color .5s ease;
+}
+h1,h2,h3,h4,.kalvettu{
+  font-family:'Tiro Tamil','Catamaran',serif;
+  letter-spacing:.5px;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+::selection{background:var(--gold);color:var(--warm-white)}
+
+/* ---------- scroll progress ---------- */
+#scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--gold),var(--brown));
+  z-index:9999;transition:width .1s linear;
+}
+
+/* ---------- loader ---------- */
+#loader{
+  position:fixed;inset:0;background:var(--brown-deep);
+  display:flex;align-items:center;justify-content:center;
+  z-index:99999;transition:opacity .8s ease, visibility .8s ease;
+}
+#loader span{
+  font-family:'Tiro Tamil',serif;font-size:clamp(28px,6vw,52px);
+  color:var(--gold);letter-spacing:4px;
+  animation:carve 1.8s ease-in-out infinite;
+}
+@keyframes carve{
+  0%,100%{opacity:.35;text-shadow:0 0 0px rgba(212,160,23,0)}
+  50%{opacity:1;text-shadow:0 0 24px rgba(212,160,23,.6)}
+}
+#loader.hide{opacity:0;visibility:hidden}
+
+/* ---------- custom cursor ---------- */
+.cursor-dot{
+  position:fixed;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);transition:transform .15s ease;
+}
+.cursor-ring{
+  position:fixed;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--gold);pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);transition:transform .25s ease,opacity .25s ease;
+  opacity:.6;
+}
+@media(hover:none){.cursor-dot,.cursor-ring{display:none}}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:14px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  transition:background .4s ease,padding .4s ease,box-shadow .4s ease;
+  background:var(--brown-deep);
+  box-shadow:0 4px 20px rgba(0,0,0,.25);
+}
+header.solid{
+  background:var(--brown-deep);backdrop-filter:blur(14px);
+  padding:10px 5%;box-shadow:0 6px 30px rgba(0,0,0,.35);
+}
+.quick-nav{display:none}
+.logo-link{display:flex;align-items:center}
+.logo-img{
+  height:64px;width:auto;max-width:220px;object-fit:contain;
+  transition:height .4s ease;
+}
+header.solid .logo-img{height:52px}
+nav ul{display:flex;gap:38px;list-style:none}
+nav a{
+  font-size:15px;font-weight:500;position:relative;padding-bottom:4px;color:#EFE7DA;
+}
+nav a::after{
+  content:'';position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:var(--gold);transition:width .35s ease;
+}
+nav a:hover::after{width:100%}
+.header-actions{display:flex;align-items:center;gap:18px}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.08);transition:transform .3s ease,background .3s ease;
+}
+.icon-btn:hover{transform:translateY(-3px) scale(1.05);background:var(--gold);}
+.icon-btn svg{width:18px;height:18px;stroke:#EFE7DA}
+.icon-btn:hover svg{stroke:#fff}
+.menu-toggle{display:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 32px;border-radius:50px;
+  font-weight:600;font-size:15px;position:relative;overflow:hidden;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),#B8860B);
+  color:#fff;box-shadow:0 10px 30px rgba(212,160,23,.35);
+}
+.btn-primary:hover{box-shadow:0 14px 40px rgba(212,160,23,.5);transform:translateY(-3px)}
+.btn-secondary{
+  border:1.5px solid var(--brown);color:var(--brown);background:transparent;
+}
+[data-theme="dark"] .btn-secondary{color:var(--gold-soft);border-color:var(--gold-soft)}
+.btn-secondary:hover{background:var(--brown);color:#fff;transform:translateY(-3px)}
+.btn{transition:all .35s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:140px 5% 80px;overflow:hidden;
+  background:radial-gradient(ellipse at 80% 20%,rgba(212,160,23,.16),transparent 60%),var(--warm-white);
+}
+.hero::before{
+  content:'';position:absolute;bottom:-10%;left:-10%;width:60%;height:60%;
+  background:radial-gradient(circle,rgba(92,64,51,.10),transparent 70%);
+  border-radius:50%;filter:blur(40px);
+}
+.hero-curve{
+  position:absolute;bottom:0;left:0;width:100%;line-height:0;z-index:1;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;
+  width:100%;position:relative;z-index:2;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;
+  color:var(--brown);background:var(--beige);padding:8px 18px;border-radius:30px;margin-bottom:24px;
+}
+[data-theme="dark"] .eyebrow{color:var(--gold-soft)}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero h1{
+  font-size:clamp(38px,5vw,64px);line-height:1.25;color:var(--brown);font-weight:700;
+  margin-bottom:24px;
+}
+[data-theme="dark"] .hero h1{color:var(--gold-soft)}
+.hero h1 .accent{color:var(--gold);font-weight:900}
+.hero p{
+  font-size:18px;line-height:1.9;color:var(--text);max-width:540px;margin-bottom:38px;opacity:.85;
+}
+.hero-buttons{display:flex;gap:18px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:50px;margin-top:60px}
+.hero-stats div b{font-size:32px;color:var(--brown);display:block;font-family:'Tiro Tamil',serif}
+[data-theme="dark"] .hero-stats div b{color:var(--gold-soft)}
+.hero-stats div span{font-size:13px;color:var(--stone)}
+
+.hero-visual{position:relative;height:560px}
+.hero-card{
+  position:absolute;border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 30px 70px rgba(92,64,51,.25);
+}
+.hero-card.main{width:78%;height:78%;top:0;right:0;}
+.hero-card.float{width:42%;height:46%;bottom:0;left:0;border:6px solid var(--warm-white);}
+.hero-card img{width:100%;height:100%;object-fit:cover}
+.glow-orb{
+  position:absolute;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,160,23,.45),transparent 70%);
+  filter:blur(20px);top:-40px;right:10%;animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+.stamp{
+  position:absolute;top:30px;left:-30px;background:var(--brown);color:var(--gold-soft);
+  padding:14px 18px;border-radius:14px;font-family:'Tiro Tamil',serif;font-size:14px;
+  box-shadow:0 14px 30px rgba(0,0,0,.25);transform:rotate(-6deg);
+}
+
+section{padding:120px 5%;position:relative}
+.section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.section-head .eyebrow{margin-left:auto;margin-right:auto}
+.section-head h2{font-size:clamp(30px,4vw,44px);color:var(--brown);font-weight:700}
+[data-theme="dark"] .section-head h2{color:var(--gold-soft)}
+.section-head p{margin-top:16px;color:var(--stone);font-size:16px;line-height:1.8}
+
+/* ---------- quote carousel ---------- */
+.quote-section{
+  background:
+    linear-gradient(rgba(248,243,234,.94),rgba(248,243,234,.94)),
+    repeating-linear-gradient(45deg,rgba(141,141,141,.05) 0 2px,transparent 2px 14px);
+  padding:100px 0;overflow:hidden;
+}
+[data-theme="dark"] .quote-section{
+  background:linear-gradient(rgba(30,24,18,.94),rgba(30,24,18,.94)),
+    repeating-linear-gradient(45deg,rgba(141,141,141,.06) 0 2px,transparent 2px 14px);
+}
+.quote-track{display:flex;gap:32px;width:max-content;animation:scroll-left 38s linear infinite}
+.quote-track:hover{animation-play-state:paused}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.quote-card{
+  width:380px;flex-shrink:0;background:var(--warm-white);border-radius:var(--radius);
+  padding:38px 32px;box-shadow:0 16px 40px rgba(92,64,51,.10);position:relative;
+}
+.quote-card .mark{font-family:'Tiro Tamil',serif;font-size:54px;color:var(--gold);opacity:.4;line-height:.6}
+.quote-card p{font-family:'Tiro Tamil',serif;font-size:19px;line-height:1.8;color:var(--brown);margin:14px 0 18px}
+[data-theme="dark"] .quote-card p{color:var(--gold-soft)}
+.quote-card span{font-size:13px;color:var(--stone);letter-spacing:1px}
+
+/* ---------- video ---------- */
+.video-wrap{
+  max-width:980px;margin:0 auto;border-radius:28px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(92,64,51,.25);position:relative;aspect-ratio:16/9;
+  background:linear-gradient(135deg,var(--brown),var(--brown-deep));
+}
+.video-wrap video,.video-wrap iframe{width:100%;height:100%;object-fit:cover;border:0}
+.video-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;color:#fff;background:rgba(0,0,0,.25)
+}
+.play-btn{
+  width:78px;height:78px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 0 rgba(212,160,23,.5);animation:pulse 2.4s infinite;
+}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,160,23,.5)}70%{box-shadow:0 0 0 26px rgba(212,160,23,0)}100%{box-shadow:0 0 0 0 rgba(212,160,23,0)}}
+
+/* ---------- youtube swipeable carousel (hero) ---------- */
+.yt-carousel{
+  position:relative;width:100%;
+  background:linear-gradient(120deg,#FF7A1A 0%,#FF9D2E 35%,#D4640F 70%,#8C3D0A 100%);
+  padding:118px 5% 80px;overflow:hidden;
+}
+.yt-carousel::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.18),transparent 55%),
+             radial-gradient(circle at 85% 80%,rgba(0,0,0,.12),transparent 55%);
+  pointer-events:none;
+}
+.yt-carousel .section-head h2,.yt-carousel .section-head p,.yt-carousel .eyebrow{color:#fff}
+.yt-carousel .eyebrow{background:rgba(255,255,255,.16)}
+.yt-carousel .eyebrow::before{background:#fff}
+.yt-carousel .section-head p{opacity:.92}
+.yt-viewport{position:relative;max-width:1100px;margin:0 auto;overflow:hidden}
+.yt-track{
+  display:flex;gap:28px;transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  cursor:grab;touch-action:pan-y;
+}
+.yt-track:active{cursor:grabbing}
+.yt-slide{
+  min-width:100%;flex-shrink:0;border-radius:24px;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.32);background:#000;aspect-ratio:16/9;position:relative;
+}
+.yt-slide iframe{width:100%;height:100%;border:0;display:block}
+.yt-slide-label{
+  position:absolute;top:16px;left:16px;background:rgba(0,0,0,.55);color:#fff;
+  font-size:12.5px;padding:7px 16px;border-radius:30px;letter-spacing:.5px;backdrop-filter:blur(6px);
+  pointer-events:none;
+}
+.yt-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:32px}
+.yt-arrow{
+  width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;transition:all .3s ease;flex-shrink:0;
+}
+.yt-arrow:hover{background:#fff}
+.yt-arrow svg{width:18px;height:18px;stroke:#fff}
+.yt-arrow:hover svg{stroke:#D4640F}
+.yt-dots{display:flex;gap:10px}
+.yt-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .3s ease}
+.yt-dot.active{background:#fff;width:26px;border-radius:6px}
+
+/* ---------- cards grid ---------- */
+.grid{display:grid;gap:32px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.lit-card{
+  background:var(--beige);border-radius:var(--radius);overflow:hidden;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;
+  box-shadow:0 10px 30px rgba(92,64,51,.06);
+}
+.lit-card:hover{transform:translateY(-12px);box-shadow:0 26px 60px rgba(212,160,23,.28)}
+.lit-card .img-wrap{height:230px;overflow:hidden}
+.lit-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.lit-card:hover img{transform:scale(1.1)}
+.lit-card .body{padding:26px}
+.lit-card h3{font-size:21px;color:var(--brown);margin-bottom:10px}
+[data-theme="dark"] .lit-card h3{color:var(--gold-soft)}
+.lit-card p{font-size:14px;line-height:1.8;color:var(--stone);margin-bottom:18px;min-height:70px}
+.read-more{font-size:14px;font-weight:600;color:var(--gold);display:inline-flex;align-items:center;gap:6px}
+.read-more svg{width:14px;height:14px;transition:transform .3s ease}
+.lit-card:hover .read-more svg{transform:translateX(5px)}
+
+/* ---------- library ---------- */
+.library-toolbar{
+  display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:44px;
+}
+.search-box{
+  display:flex;align-items:center;gap:10px;background:var(--beige);border-radius:50px;padding:13px 22px;flex:1;min-width:240px;
+}
+.search-box input{background:transparent;border:none;outline:none;font-size:14px;width:100%;color:var(--text)}
+.filter-chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{
+  padding:9px 18px;border-radius:30px;font-size:13px;background:var(--beige);color:var(--text);
+  transition:all .3s ease;border:1px solid transparent;
+}
+.chip.active,.chip:hover{background:var(--gold);color:#fff}
+.book-card{
+  background:var(--warm-white);border:1px solid rgba(141,141,141,.18);border-radius:var(--radius);
+  padding:18px;display:flex;flex-direction:column;transition:all .4s ease;
+}
+.book-card:hover{transform:translateY(-8px);box-shadow:0 20px 44px rgba(92,64,51,.14);border-color:transparent}
+.book-card .cover{height:200px;border-radius:14px;overflow:hidden;margin-bottom:16px;position:relative}
+.book-card .cover img{width:100%;height:100%;object-fit:cover}
+.badge{
+  position:absolute;top:10px;left:10px;background:var(--brown);color:var(--gold-soft);
+  font-size:11px;padding:5px 12px;border-radius:20px;
+}
+.book-card h4{font-size:16px;color:var(--brown);margin-bottom:4px}
+[data-theme="dark"] .book-card h4{color:var(--gold-soft)}
+.book-card .meta{font-size:12px;color:var(--stone);margin-bottom:14px}
+.book-actions{display:flex;gap:10px;margin-top:auto}
+.book-actions button{
+  flex:1;font-size:12.5px;padding:10px;border-radius:10px;font-weight:600;
+}
+.book-actions .dl{background:var(--beige);color:var(--brown)}
+[data-theme="dark"] .book-actions .dl{color:var(--gold-soft)}
+.book-actions .read{background:var(--gold);color:#fff}
+.pagination{display:flex;justify-content:center;gap:10px;margin-top:50px}
+.pagination button{
+  width:42px;height:42px;border-radius:50%;background:var(--beige);font-size:14px;font-weight:600;
+}
+.pagination button.active{background:var(--gold);color:#fff}
+
+/* ---------- why cards ---------- */
+.why-card{
+  text-align:center;padding:42px 24px;border-radius:var(--radius);background:var(--warm-white);
+  border:1px solid rgba(141,141,141,.15);transition:all .4s ease;
+}
+.why-card:hover{background:linear-gradient(160deg,var(--beige),var(--warm-white));transform:translateY(-8px);box-shadow:0 20px 44px rgba(212,160,23,.18)}
+.why-icon{
+  width:64px;height:64px;margin:0 auto 20px;border-radius:18px;background:var(--beige);
+  display:flex;align-items:center;justify-content:center;
+}
+.why-icon svg{width:28px;height:28px;stroke:var(--gold)}
+.why-card h3{font-size:18px;color:var(--brown);margin-bottom:10px}
+[data-theme="dark"] .why-card h3{color:var(--gold-soft)}
+.why-card p{font-size:13.5px;color:var(--stone);line-height:1.7}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;max-width:880px;margin:0 auto}
+.timeline::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:linear-gradient(var(--gold),var(--brown));transform:translateX(-50%);
+}
+.t-item{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-bottom:60px;gap:20px}
+.t-item .card{
+  background:var(--beige);padding:26px 28px;border-radius:18px;box-shadow:0 12px 30px rgba(92,64,51,.08);
+}
+.t-item .card h4{color:var(--brown);font-size:17px;margin-bottom:6px}
+[data-theme="dark"] .t-item .card h4{color:var(--gold-soft)}
+.t-item .card p{font-size:13px;color:var(--stone);line-height:1.6}
+.t-dot{
+  width:18px;height:18px;border-radius:50%;background:var(--gold);margin:0 auto;position:relative;
+  box-shadow:0 0 0 6px var(--warm-white),0 0 0 8px rgba(212,160,23,.3);
+}
+.t-item:nth-child(even) .card{grid-column:3}
+.t-item:nth-child(even) .empty{grid-column:1}
+.t-item:nth-child(odd) .empty{grid-column:3}
+
+/* ---------- gallery ---------- */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:16px}
+.gallery-grid .g-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery-grid .g-item:nth-child(4){grid-column:span 2}
+.g-item{border-radius:18px;overflow:hidden;position:relative;cursor:pointer}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.g-item:hover img{transform:scale(1.15)}
+.g-item::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(60,42,32,.6),transparent 50%);
+  opacity:0;transition:opacity .4s ease;
+}
+.g-item:hover::after{opacity:1}
+
+/* ---------- testimonials ---------- */
+.t-card{
+  background:var(--beige);border-radius:var(--radius);padding:36px;min-width:340px;
+}
+.t-card .stars{color:var(--gold);font-size:14px;margin-bottom:14px;letter-spacing:2px}
+.t-card p{font-size:14.5px;line-height:1.8;color:var(--text);margin-bottom:22px;opacity:.85}
+.t-person{display:flex;align-items:center;gap:14px}
+.t-person img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.t-person b{font-size:14px;color:var(--brown);display:block}
+[data-theme="dark"] .t-person b{color:var(--gold-soft)}
+.t-person span{font-size:12px;color:var(--stone)}
+
+/* ---------- footer ---------- */
+footer{background:var(--brown-deep);color:#EAE0D2;padding:90px 5% 30px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:50px;margin-bottom:60px}
+footer h5{font-size:15px;margin-bottom:20px;color:var(--gold-soft)}
+footer .f-logo{font-family:'Tiro Tamil',serif;font-size:26px;color:var(--gold-soft);margin-bottom:16px}
+footer p{font-size:13.5px;line-height:1.9;color:#C9BBA8}
+footer ul{list-style:none}
+footer ul li{margin-bottom:12px}
+footer ul a{font-size:13.5px;color:#C9BBA8;transition:color .3s ease,padding-left .3s ease}
+footer ul a:hover{color:var(--gold-soft);padding-left:6px}
+.newsletter-box{display:flex;margin-top:10px;border-radius:50px;overflow:hidden;background:rgba(255,255,255,.06)}
+.newsletter-box input{flex:1;background:transparent;border:none;padding:13px 18px;color:#fff;font-size:13px;outline:none}
+.newsletter-box button{background:var(--gold);color:#fff;padding:0 22px;font-weight:600;font-size:13px}
+.social-row{display:flex;gap:12px;margin-top:20px}
+.social-row a{
+  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;
+  transition:all .3s ease;
+}
+.social-row a:hover{background:var(--gold);transform:translateY(-4px)}
+.social-row svg{width:16px;height:16px;stroke:#EAE0D2}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:26px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:14px;font-size:12.5px;color:#9C8A78;
+}
+.back-top{
+  width:44px;height:44px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;
+  position:fixed;bottom:30px;right:30px;z-index:500;box-shadow:0 12px 30px rgba(212,160,23,.4);
+  opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-5px)}
+.back-top svg{width:18px;height:18px;stroke:#fff}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.left{transform:translateX(-60px)}
+.reveal.right{transform:translateX(60px)}
+.reveal.left.in,.reveal.right.in{transform:translateX(0)}
+.reveal.scale{transform:scale(.85)}
+.reveal.scale.in{transform:scale(1)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:880px){
+  nav{position:fixed;top:0;right:-100%;width:78%;height:100vh;background:var(--brown-deep);
+    flex-direction:column;padding:110px 40px;transition:right .5s cubic-bezier(.2,.8,.2,1);box-shadow:-10px 0 40px rgba(0,0,0,.3);z-index:1500}
+  nav.open{right:0}
+  nav ul{flex-direction:column;gap:26px}
+  nav a{color:#EFE7DA}
+  .menu-toggle{display:flex}
+  header{padding:12px 5% 0}
+  header.solid{padding:10px 5% 0}
+  .quick-nav{
+    display:flex;width:100%;justify-content:center;gap:10px;
+    padding:10px 0 10px;margin-top:10px;border-top:1px solid rgba(255,255,255,.12);
+    overflow-x:auto;
+  }
+  .quick-nav a{
+    flex-shrink:0;font-size:13px;font-weight:600;color:#EFE7DA;
+    background:rgba(255,255,255,.08);padding:8px 16px;border-radius:30px;
+    transition:background .3s ease,color .3s ease;
+  }
+  .quick-nav a:hover,.quick-nav a:active{background:var(--gold);color:#fff}
+  .hero{padding-top:148px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{height:320px;margin-top:30px}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .yt-carousel{padding:148px 4% 60px}
+  .yt-track{gap:18px}
+  .yt-slide{min-width:88%}
+  .t-item{grid-template-columns:1fr;text-align:left}
+  .timeline::before{left:8px}
+  .t-item .card,.t-item:nth-child(even) .card{grid-column:1;margin-left:34px}
+  .t-dot{position:absolute;left:8px;transform:translateX(-50%)}
+  .empty{display:none}
+}
+@media(max-width:640px){
+  .grid-3,.grid-4{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:64px 6%}
+  header{padding:12px 5% 0}
+  header.solid{padding:10px 5% 0}
+  .logo-img{height:46px}
+  header.solid .logo-img{height:40px}
+  .hero{padding:148px 6% 60px}
+  .hero h1{font-size:clamp(30px,8vw,40px)}
+  .hero p{font-size:15.5px}
+  .hero-buttons{flex-direction:column;align-items:stretch}
+  .hero-buttons .btn{justify-content:center}
+  .hero-stats{gap:18px}
+  .hero-stats div b{font-size:24px}
+  .stamp{display:none}
+  .yt-carousel{padding:138px 5% 60px}
+  .yt-slide{min-width:100%;border-radius:16px}
+  .section-head h2{font-size:clamp(24px,7vw,32px)}
+  .library-toolbar{flex-direction:column;align-items:stretch}
+  .search-box{min-width:0}
+  .filter-chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+  .back-top{width:38px;height:38px;bottom:18px;right:18px}
+}
+@media(max-width:380px){
+  .hero-stats{justify-content:space-between}
+  .yt-controls{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><span>ஆர்த்தசபை</span></div>
+<div id="scroll-progress"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- HEADER -->
+<header id="site-header">
+  <a href="#hero" class="logo-link"><img src="assets/aarthasabailogo.png" alt="ஆர்த்தசபை" class="logo-img"></a>
+  <nav id="main-nav">
+    <ul>
+      <li><a href="#hero">முகப்பு</a></li>
+      <li><a href="#about">எங்களை பற்றி</a></li>
+      <li><a href="#literature">இலக்கியங்கள்</a></li>
+      <li><a href="#videos">வீடியோக்கள்</a></li>
+      <li><a href="#library">நூலகம்</a></li>
+      <li><a href="#contact">தொடர்பு</a></li>
+    </ul>
+  </nav>
+  <nav class="quick-nav" id="quick-nav" aria-label="விரைவு வழிசெலுத்தல்">
+    <a href="#hero">முகப்பு</a>
+    <a href="#about">எங்களை பற்றி</a>
+    <a href="#contact">தொடர்பு</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="search-toggle" aria-label="தேடல்">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    </button>
+    <button class="icon-btn" id="theme-toggle" aria-label="இருண்ட பயன்முறை">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="பட்டி">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- SEARCH OVERLAY -->
+<div id="search-overlay" style="position:fixed;inset:0;background:rgba(21,17,13,.7);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:flex-start;justify-content:center;padding-top:120px;">
+  <div style="background:var(--warm-white);width:90%;max-width:600px;border-radius:24px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.4);">
+    <div class="search-box" style="background:var(--beige)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--stone)" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" placeholder="நூல்கள், வீடியோக்கள், மேற்கோள்கள் தேடுங்கள்...">
+    </div>
+    <p style="font-size:12px;color:var(--stone);margin-top:14px">Esc அழுத்தி மூடவும்</p>
+  </div>
+</div>
+
+<!-- YOUTUBE VIDEO CAROUSEL -->
+<section class="yt-carousel" id="videos">
+  <div class="section-head reveal">
+    <span class="eyebrow">வீடியோ பாடங்கள்</span>
+    <h2>பார்த்து கற்றுக்கொள்ளுங்கள்</h2>
+    <p>ஆர்த்தசபையின் சங்க இலக்கிய வீடியோக்களை இங்கே பாருங்கள்.</p>
+  </div>
+  <div class="yt-viewport">
+    <div class="yt-track" id="yt-track">
+      <div class="yt-slide">
+        <span class="yt-slide-label">பாடம் 1</span>
+        <iframe src="https://www.youtube.com/embed/4i2Wb06VW98" title="YouTube video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="yt-slide">
+        <span class="yt-slide-label">பாடம் 2</span>
+        <iframe src="https://www.youtube.com/embed/fG-xj8IcHxo" title="YouTube video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="yt-slide">
+        <span class="yt-slide-label">பாடம் 3</span>
+        <iframe src="https://www.youtube.com/embed/qJh-HqzQM8Y" title="YouTube video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="yt-controls">
+    <button class="yt-arrow" id="yt-prev" aria-label="முந்தைய வீடியோ"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="yt-dots" id="yt-dots"></div>
+    <button class="yt-arrow" id="yt-next" aria-label="அடுத்த வீடியோ"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</section>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="eyebrow reveal">தமிழ் இலக்கிய பாரம்பரியம்</span>
+      <h1 class="reveal">தமிழின் <span class="accent">தொன்மையை</span><br>தலைமுறைக்கு</h1>
+      <p class="reveal">புறநானூறு, சிலப்பதிகாரம், திருக்குறள், திருமந்திரம் மற்றும் சங்க இலக்கியங்களை எளிய முறையில் அனைவருக்கும் கற்பிக்கும் இணைய தளம்.</p>
+      <div class="hero-buttons reveal">
+        <a href="#library" class="btn btn-primary magnetic">இப்போது கற்க தொடங்குங்கள் →</a>
+        <a href="#library" class="btn btn-secondary magnetic">நூலகம்</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div><b class="counter" data-target="2400">0</b><span>ஆண்டு பாரம்பரியம்</span></div>
+        <div><b class="counter" data-target="100">0</b><span>+ நூல்கள்</span></div>
+        <div><b class="counter" data-target="18">0</b><span>இலக்கிய வகைகள்</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal right">
+      <div class="glow-orb"></div>
+      <div class="hero-card main">
+        <img id="hero-img-main" alt="தமிழ் கல்வெட்டு மற்றும் ஓலைச்சுவடி">
+      </div>
+      <div class="hero-card float">
+        <img id="hero-img-float" alt="பழங்கால தமிழ் கோவில் சிற்பம்">
+      </div>
+      <div class="stamp">சங்க காலம்<br>கி.மு 300</div>
+    </div>
+  </div>
+  <div class="hero-curve">
+    <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block">
+      <path d="M0,64 C320,140 1120,0 1440,64 L1440,120 L0,120 Z" fill="var(--beige)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- QUOTE CAROUSEL -->
+<section class="quote-section" id="about" style="padding-top:90px">
+  <div class="section-head reveal">
+    <span class="eyebrow">தமிழ் அறிவுரைகள்</span>
+    <h2>சங்கத் தமிழின் சொல் முத்துக்கள்</h2>
+  </div>
+  <div class="quote-track" id="quote-track"></div>
+</section>
+
+
+
+<!-- LITERATURE -->
+<section id="literature" style="background:var(--beige)">
+  <div class="section-head reveal">
+    <span class="eyebrow">பிரபல இலக்கியங்கள்</span>
+    <h2>தமிழ் இலக்கிய களஞ்சியம்</h2>
+    <p>ஆயிரக்கணக்கான ஆண்டுகளாக காக்கப்பட்ட தமிழ் சிந்தனையின் சிகரங்கள்.</p>
+  </div>
+  <div class="grid grid-3" id="lit-grid"></div>
+</section>
+
+<!-- DIGITAL LIBRARY -->
+<section id="library">
+  <div class="section-head reveal">
+    <span class="eyebrow">டிஜிட்டல் நூலகம்</span>
+    <h2>உங்கள் தமிழ் நூலகம்</h2>
+    <p>100க்கும் மேற்பட்ட நூல்களை இலவசமாக படியுங்கள் அல்லது பதிவிறக்கம் செய்யுங்கள்.</p>
+  </div>
+  <div class="library-toolbar reveal">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--stone)" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" placeholder="நூல் தலைப்பு அல்லது ஆசிரியர் தேடவும்...">
+    </div>
+    <div class="filter-chips" id="filter-chips">
+      <button class="chip active" data-cat="all">அனைத்தும்</button>
+      <button class="chip" data-cat="sangam">சங்க இலக்கியம்</button>
+      <button class="chip" data-cat="epic">காப்பியங்கள்</button>
+      <button class="chip" data-cat="devotional">பக்தி இலக்கியம்</button>
+      <button class="chip" data-cat="grammar">இலக்கணம்</button>
+      <button class="chip" data-cat="philosophy">தத்துவம்</button>
+    </div>
+  </div>
+  <div class="grid grid-4" id="book-grid"></div>
+  <div class="pagination" id="pagination"></div>
+</section>
+
+<!-- WHY LEARN -->
+<section style="background:var(--beige)">
+  <div class="section-head reveal">
+    <span class="eyebrow">ஏன் கற்க வேண்டும்</span>
+    <h2>தமிழ் இலக்கியம் கற்பதன் சிறப்பு</h2>
+  </div>
+  <div class="grid grid-4" id="why-grid"></div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="section-head reveal">
+    <span class="eyebrow">வரலாற்றுப் பாதை</span>
+    <h2>தமிழ் இலக்கிய காலவரிசை</h2>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- GALLERY -->
+<section style="background:var(--beige)">
+  <div class="section-head reveal">
+    <span class="eyebrow">காட்சியகம்</span>
+    <h2>பழங்கால தமிழ் காட்சிகள்</h2>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="overflow:hidden">
+  <div class="section-head reveal">
+    <span class="eyebrow">கருத்துக்கள்</span>
+    <h2>கற்பவர்கள் கூறுவது</h2>
+  </div>
+  <div class="quote-track" id="testimonial-track" style="animation-duration:46s"></div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">ஆர்த்தசபை</div>
+      <p>தமிழின் தொன்மையான இலக்கியங்களை பாதுகாத்து, அடுத்த தலைமுறைக்கு எளிய முறையில் கற்பிக்கும் ஒரு டிஜிட்டல் முயற்சி.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h5>விரைவு இணைப்புகள்</h5>
+      <ul>
+        <li><a href="#hero">முகப்பு</a></li>
+        <li><a href="#about">எங்களை பற்றி</a></li>
+        <li><a href="#literature">இலக்கியங்கள்</a></li>
+        <li><a href="#library">நூலகம்</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>வளங்கள்</h5>
+      <ul>
+        <li><a href="#videos">வீடியோக்கள்</a></li>
+        <li><a href="#">கட்டுரைகள்</a></li>
+        <li><a href="#">மேற்கோள்கள்</a></li>
+        <li><a href="#">அகராதி</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>செய்திமடல்</h5>
+      <p>புதிய நூல்கள் மற்றும் பாடங்கள் குறித்த அறிவிப்புகளைப் பெற பதிவு செய்யுங்கள்.</p>
+      <div class="newsletter-box">
+        <input type="email" placeholder="உங்கள் மின்னஞ்சல்">
+        <button>சேரவும்</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ஆர்த்தசபை. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</span>
+    <span>வடிவமைப்பும் உருவாக்கமும் — தமிழுக்காக ❤️</span>
+  </div>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="மேலே செல்ல">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+/* ============ PLACEHOLDER ART (no external network needed) ============ */
+function artSVG(letter,hueA,hueB,w=600,h=450){
+  const id = 'g'+Math.random().toString(36).slice(2,8);
+  return `data:image/svg+xml;utf8,${encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">
+    <defs>
+      <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${hueA}"/>
+        <stop offset="100%" stop-color="${hueB}"/>
+      </linearGradient>
+    </defs>
+    <rect width="${w}" height="${h}" fill="url(#${id})"/>
+    <g opacity="0.16" stroke="#FDFBF6" stroke-width="2">
+      <path d="M0 ${h*0.25} Q ${w*0.5} ${h*0.1} ${w} ${h*0.25}"/>
+      <path d="M0 ${h*0.5} Q ${w*0.5} ${h*0.35} ${w} ${h*0.5}"/>
+      <path d="M0 ${h*0.75} Q ${w*0.5} ${h*0.6} ${w} ${h*0.75}"/>
+    </g>
+    <circle cx="${w*0.5}" cy="${h*0.42}" r="${h*0.22}" fill="none" stroke="#FDFBF6" stroke-opacity="0.25" stroke-width="2"/>
+    <text x="50%" y="54%" font-family="Tiro Tamil, serif" font-size="${h*0.32}" fill="#FDFBF6" fill-opacity="0.9" text-anchor="middle" dominant-baseline="middle">${letter}</text>
+  </svg>`)}`;
+}
+const ART = {
+  manuscript: artSVG('தமி','#8C6A3F','#3C2A20'),
+  temple: artSVG('கோ','#5C4033','#2A1D16'),
+  purananuru: 'assets/pura.png',
+  silapathigaram: 'assets/sila.png',
+  manimekalai: 'assets/mani.png',
+  tholkappiyam: 'assets/tho.png',
+  thirukkural: 'assets/thiru.png',
+  thirumandiram: artSVG('மு','#6B4A1E','#2A1D16'),
+  devaram: artSVG('தே','#9C7A3C','#3C2A20'),
+  naladiyar: artSVG('நா','#7A5C33','#33231A'),
+  gal1: artSVG('கல்','#8D8D8D','#3C2A20'),
+  gal2: artSVG('ஓலை','#A9762F','#5C4033'),
+  gal3: artSVG('சிற்பம்','#5C4033','#2A1D16'),
+  gal4: artSVG('வடிவம்','#D4A017','#5C4033'),
+  gal5: artSVG('எழுத்து','#8C6A3F','#3C2A20'),
+  person1: artSVG('க',  '#D4A017','#8C6A14',100,100),
+  person2: artSVG('மு', '#5C4033','#3C2A20',100,100),
+  person3: artSVG('அ',  '#8D8D8D','#5C4033',100,100),
+  person4: artSVG('கா', '#B8860B','#5C4033',100,100),
+};
+
+/* ============ DATA ============ */
+document.getElementById('hero-img-main').src = ART.manuscript;
+document.getElementById('hero-img-float').src = ART.temple;
+const quotes = [
+  {text:"அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.", src:"திருக்குறள் — 1"},
+  {text:"கற்க கசடற கற்பவை கற்றபின் நிற்க அதற்குத் தக.", src:"திருக்குறள் — 391"},
+  {text:"ஒழுக்கம் விழுப்பம் தரலான்.", src:"திருக்குறள் — 131"},
+  {text:"யாதும் ஊரே யாவரும் கேளிர்.", src:"புறநானூறு — கணியன் பூங்குன்றனார்"},
+  {text:"தான் நோக்கி தான் அளக்கும் அன்பு தனிநிலையே.", src:"திருமந்திரம்"},
+  {text:"உடுக்கை இழந்தவன் கைபோல ஆங்கே இடுக்கண் களைவதாம் நட்பு.", src:"திருக்குறள் — 788"},
+];
+function quoteCard(q){
+  return `<div class="quote-card"><span class="mark">“</span><p>${q.text}</p><span>— ${q.src}</span></div>`;
+}
+document.getElementById('quote-track').innerHTML = [...quotes,...quotes].map(quoteCard).join('');
+
+const literature = [
+  {title:"புறநானூறு",desc:"சங்க கால புற இலக்கியத்தின் தலைசிறந்த தொகை நூல், 400 பாடல்களைக் கொண்டது.",img:ART.purananuru},
+  {title:"சிலப்பதிகாரம்",desc:"இளங்கோவடிகள் இயற்றிய ஐம்பெருங்காப்பியங்களுள் முதன்மையானது.",img:ART.silapathigaram},
+  {title:"மணிமேகலை",desc:"சீத்தலைச்சாத்தனார் இயற்றிய புத்த சமய சார்ந்த காப்பியம்.",img:ART.manimekalai},
+  {title:"தொல்காப்பியம்",desc:"தமிழ் மொழியின் முதல் இலக்கண நூல், எழுத்து சொல் பொருள் அதிகாரங்கள்.",img:ART.tholkappiyam},
+  {title:"திருக்குறள்",desc:"திருவள்ளுவர் இயற்றிய 1330 குறள்களை உள்ளடக்கிய அறநூல்.",img:ART.thirukkural},
+  {title:"திருமந்திரம்",desc:"திருமூலர் இயற்றிய சைவ சித்தாந்த தத்துவ நூல்.",img:ART.thirumandiram},
+];
+document.getElementById('lit-grid').innerHTML = literature.map(l=>`
+  <div class="lit-card reveal">
+    <div class="img-wrap"><img src="${l.img}" alt="${l.title}" loading="lazy"></div>
+    <div class="body">
+      <h3>${l.title}</h3>
+      <p>${l.desc}</p>
+      <a href="#" class="read-more">மேலும் படிக்க <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>`).join('');
+
+const books = [
+  {title:"புறநானூறு",author:"பல்வேறு புலவர்கள்",pages:412,cat:"sangam",catLabel:"சங்க இலக்கியம்",img:ART.purananuru},
+  {title:"சிலப்பதிகாரம்",author:"இளங்கோவடிகள்",pages:328,cat:"epic",catLabel:"காப்பியம்",img:ART.silapathigaram},
+  {title:"மணிமேகலை",author:"சீத்தலைச்சாத்தனார்",pages:286,cat:"epic",catLabel:"காப்பியம்",img:ART.manimekalai},
+  {title:"தொல்காப்பியம்",author:"தொல்காப்பியர்",pages:520,cat:"grammar",catLabel:"இலக்கணம்",img:ART.tholkappiyam},
+  {title:"திருக்குறள்",author:"திருவள்ளுவர்",pages:268,cat:"philosophy",catLabel:"தத்துவம்",img:ART.thirukkural},
+  {title:"திருமந்திரம்",author:"திருமூலர்",pages:610,cat:"devotional",catLabel:"பக்தி இலக்கியம்",img:ART.thirumandiram},
+  {title:"தேவாரம்",author:"நாயன்மார்கள்",pages:455,cat:"devotional",catLabel:"பக்தி இலக்கியம்",img:ART.devaram},
+  {title:"நாலடியார்",author:"பல்வேறு சமணர்",pages:198,cat:"philosophy",catLabel:"தத்துவம்",img:ART.naladiyar},
+];
+const catNames = {all:"அனைத்தும்",sangam:"சங்க இலக்கியம்",epic:"காப்பியங்கள்",devotional:"பக்தி இலக்கியம்",grammar:"இலக்கணம்",philosophy:"தத்துவம்"};
+function renderBooks(list){
+  document.getElementById('book-grid').innerHTML = list.map(b=>`
+    <div class="book-card reveal">
+      <div class="cover"><span class="badge">${b.catLabel}</span><img src="${b.img}" alt="${b.title}" loading="lazy"></div>
+      <h4>${b.title}</h4>
+      <div class="meta">${b.author} · ${b.pages} பக்கங்கள்</div>
+      <div class="book-actions">
+        <button class="dl">பதிவிறக்கம்</button>
+        <button class="read">படிக்க</button>
+      </div>
+    </div>`).join('');
+}
+renderBooks(books);
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    const cat = chip.dataset.cat;
+    renderBooks(cat==='all'? books : books.filter(b=>b.cat===cat));
+    refreshReveal();
+  });
+});
+document.getElementById('pagination').innerHTML = [1,2,3,4,'…','12'].map((n,i)=>`<button class="${i===0?'active':''}">${n}</button>`).join('');
+
+const whyItems = [
+  {t:"வரலாறு",d:"தமிழரின் 2000+ ஆண்டு வரலாற்றை ஆவணங்களின் வழியே அறிக.",icon:`<path d="M12 2v6l4 2"/><circle cx="12" cy="12" r="10"/>`},
+  {t:"பண்பாடு",d:"தமிழ் பண்பாட்டின் வேர்களை சங்க இலக்கியத்தின் வழி புரிந்துகொள்க.",icon:`<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>`},
+  {t:"அறிவு",d:"திருக்குறள் வழி வாழ்வியல் அறிவுரைகளைக் கற்க.",icon:`<path d="M12 4a4 4 0 014 4c0 2-2 3-2 5h-4c0-2-2-3-2-5a4 4 0 014-4z"/><path d="M9 17h6M10 21h4"/>`},
+  {t:"நெறிமுறை",d:"அறம், பொருள், இன்பம் என்ற முப்பால் வழிகாட்டலை அறிக.",icon:`<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>`},
+  {t:"தலைமைத்துவம்",d:"பழங்கால தமிழ் அரசர்களின் ஆட்சி நெறிகளை அறிக.",icon:`<path d="M5 21V11l7-7 7 7v10"/><path d="M9 21v-6h6v6"/>`},
+  {t:"ஆன்மீகம்",d:"திருமந்திரம் வழி சைவ சித்தாந்த தத்துவத்தை கற்க.",icon:`<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>`},
+  {t:"கல்வி",d:"இலக்கணம் மற்றும் இலக்கியம் வழியே மொழியாற்றலை வளர்க்க.",icon:`<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>`},
+];
+document.getElementById('why-grid').innerHTML = whyItems.map(w=>`
+  <div class="why-card reveal scale">
+    <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8">${w.icon}</svg></div>
+    <h3>${w.t}</h3><p>${w.d}</p>
+  </div>`).join('');
+
+const timelineItems = [
+  {era:"சங்க காலம்",range:"கி.மு 300 – கி.பி 300",desc:"தமிழ் இலக்கியத்தின் பொற்காலம், எட்டுத்தொகை மற்றும் பத்துப்பாட்டு தோன்றிய காலம்."},
+  {era:"தொல்காப்பியம்",range:"சங்க காலம்",desc:"தமிழின் முதல் முழுமையான இலக்கண நூல் எழுதப்பட்ட காலம்."},
+  {era:"புறநானூறு",range:"சங்க காலம்",desc:"வீரம், வள்ளண்மை, அரசியல் சார்ந்த 400 புற பாடல்களின் தொகுப்பு."},
+  {era:"சிலப்பதிகாரம்",range:"கி.பி 2ம் நூற்றாண்டு",desc:"கண்ணகியின் கதையை மையமாகக் கொண்ட முதல் தமிழ் காப்பியம்."},
+  {era:"பக்தி இயக்கம்",range:"கி.பி 6 – 9ம் நூற்றாண்டு",desc:"நாயன்மார்கள் மற்றும் ஆழ்வார்கள் வழி பக்தி இலக்கியம் மலர்ந்த காலம்."},
+  {era:"நவீன காலம்",range:"இன்று வரை",desc:"தமிழ் இலக்கியம் டிஜிட்டல் தளங்கள் வழி உலகெங்கும் பரவும் காலம்."},
+];
+document.getElementById('timeline').innerHTML = timelineItems.map((t,i)=>`
+  <div class="t-item">
+    <div class="${i%2===0?'card reveal left':'empty'}">${i%2===0?`<h4>${t.era}</h4><p style="margin-bottom:6px;color:var(--gold);font-size:12px">${t.range}</p><p>${t.desc}</p>`:''}</div>
+    <div class="t-dot"></div>
+    <div class="${i%2!==0?'card reveal right':'empty'}">${i%2!==0?`<h4>${t.era}</h4><p style="margin-bottom:6px;color:var(--gold);font-size:12px">${t.range}</p><p>${t.desc}</p>`:''}</div>
+  </div>`).join('');
+
+const galleryImgs = [ART.gal1, ART.gal2, ART.gal3, ART.gal4, ART.gal5];
+document.getElementById('gallery-grid').innerHTML = galleryImgs.map(g=>`
+  <div class="g-item reveal scale"><img src="${g}" alt="தமிழ் பாரம்பரிய காட்சி" loading="lazy"></div>`).join('');
+
+const testimonials = [
+  {name:"கவிதா செல்வம்",role:"தமிழாசிரியர்",text:"ஆர்த்தசபை வழி எனது மாணவர்களுக்கு சங்க இலக்கியத்தை மிக எளிதாக கற்பிக்க முடிகிறது.",img:ART.person1},
+  {name:"முருகன் ராஜ்",role:"மாணவர்",text:"திருக்குறளை இவ்வளவு அழகாக வடிவமைத்து வைத்திருப்பது படிக்கும் ஆர்வத்தை அதிகரிக்கிறது.",img:ART.person2},
+  {name:"அனிதா பாலன்",role:"ஆராய்ச்சியாளர்",text:"டிஜிட்டல் நூலகம் எனது ஆய்வுக்கு மிகவும் பயனுள்ளதாக இருக்கிறது.",img:ART.person3},
+  {name:"கார்த்திக் வேல்",role:"வரலாற்று ஆர்வலர்",text:"காலவரிசை பகுதி தமிழ் இலக்கிய வரலாற்றை தெளிவாக புரிந்துகொள்ள உதவுகிறது.",img:ART.person4},
+];
+document.getElementById('testimonial-track').innerHTML = [...testimonials,...testimonials].map(t=>`
+  <div class="t-card">
+    <div class="stars">★★★★★</div>
+    <p>"${t.text}"</p>
+    <div class="t-person"><img src="${t.img}" alt="${t.name}"><div><b>${t.name}</b><span>${t.role}</span></div></div>
+  </div>`).join('');
+
+/* ============ INTERACTIONS ============ */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),900);
+});
+
+const header = document.getElementById('site-header');
+const backTop = document.getElementById('back-top');
+const progress = document.getElementById('scroll-progress');
+window.addEventListener('scroll',()=>{
+  header.classList.toggle('solid', window.scrollY>40);
+  backTop.classList.toggle('show', window.scrollY>600);
+  const h = document.documentElement;
+  const pct = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  progress.style.width = pct+'%';
+});
+backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const menuToggle = document.getElementById('menu-toggle');
+const nav = document.getElementById('main-nav');
+menuToggle.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+const themeToggle = document.getElementById('theme-toggle');
+themeToggle.addEventListener('click',()=>{
+  const html=document.documentElement;
+  const isDark = html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme', isDark? '' : 'dark');
+  localStorage.setItem('aartha-theme', isDark? 'light':'dark');
+});
+if(localStorage.getItem('aartha-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}
+
+const searchToggle = document.getElementById('search-toggle');
+const searchOverlay = document.getElementById('search-overlay');
+searchToggle.addEventListener('click',()=>{searchOverlay.style.display='flex';searchOverlay.querySelector('input').focus();});
+searchOverlay.addEventListener('click',e=>{if(e.target===searchOverlay)searchOverlay.style.display='none';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')searchOverlay.style.display='none';});
+
+/* cursor */
+const dot=document.querySelector('.cursor-dot'), ring=document.querySelector('.cursor-ring');
+window.addEventListener('mousemove',e=>{
+  dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.6)';});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';});
+});
+
+/* magnetic buttons */
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+    btn.style.transform=`translate(${x*0.25}px,${y*0.4}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>btn.style.transform='translate(0,0)');
+});
+
+/* reveal on scroll */
+function refreshReveal(){
+  const els = document.querySelectorAll('.reveal:not(.in)');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target);} });
+  },{threshold:.15});
+  els.forEach(el=>obs.observe(el));
+}
+refreshReveal();
+
+/* counters */
+const counters = document.querySelectorAll('.counter');
+const counterObs = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const el=en.target, target=+el.dataset.target; let cur=0;
+      const step=Math.max(1,Math.ceil(target/60));
+      const t=setInterval(()=>{ cur+=step; if(cur>=target){cur=target;clearInterval(t);} el.textContent=cur.toLocaleString('ta-IN'); },25);
+      counterObs.unobserve(el);
+    }
+  });
+},{threshold:.5});
+counters.forEach(c=>counterObs.observe(c));
+
+/* ============ YOUTUBE CAROUSEL (swipe + autoplay) ============ */
+(function(){
+  const track = document.getElementById('yt-track');
+  const slides = Array.from(track.children);
+  const dotsWrap = document.getElementById('yt-dots');
+  const prevBtn = document.getElementById('yt-prev');
+  const nextBtn = document.getElementById('yt-next');
+  let index = 0;
+  let autoTimer;
+
+  dotsWrap.innerHTML = slides.map((_,i)=>`<span class="yt-dot${i===0?' active':''}" data-i="${i}"></span>`).join('');
+  const dots = Array.from(dotsWrap.children);
+
+  function goTo(i){
+    index = (i+slides.length)%slides.length;
+    track.style.transform = `translateX(-${index*100}%)`;
+    dots.forEach((d,di)=>d.classList.toggle('active', di===index));
+  }
+  function next(){ goTo(index+1); }
+  function prev(){ goTo(index-1); }
+
+  function startAuto(){
+    stopAuto();
+    autoTimer = setInterval(next, 6000);
+  }
+  function stopAuto(){ if(autoTimer) clearInterval(autoTimer); }
+
+  nextBtn.addEventListener('click',()=>{ next(); startAuto(); });
+  prevBtn.addEventListener('click',()=>{ prev(); startAuto(); });
+  dots.forEach(d=>d.addEventListener('click',()=>{ goTo(+d.dataset.i); startAuto(); }));
+
+  /* swipe / drag support */
+  let startX = 0, isDown = false, dragOffset = 0;
+  function dragStart(x){ isDown = true; startX = x; stopAuto(); track.style.transition='none'; }
+  function dragMove(x){
+    if(!isDown) return;
+    dragOffset = x - startX;
+    track.style.transform = `translateX(calc(-${index*100}% + ${dragOffset}px))`;
+  }
+  function dragEnd(){
+    if(!isDown) return;
+    isDown = false;
+    track.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
+    if(dragOffset < -60) next();
+    else if(dragOffset > 60) prev();
+    else goTo(index);
+    dragOffset = 0;
+    startAuto();
+  }
+  track.addEventListener('mousedown',e=>dragStart(e.clientX));
+  window.addEventListener('mousemove',e=>dragMove(e.clientX));
+  window.addEventListener('mouseup',dragEnd);
+  track.addEventListener('touchstart',e=>dragStart(e.touches[0].clientX),{passive:true});
+  track.addEventListener('touchmove',e=>dragMove(e.touches[0].clientX),{passive:true});
+  track.addEventListener('touchend',dragEnd);
+
+  track.closest('.yt-carousel').addEventListener('mouseenter',stopAuto);
+  track.closest('.yt-carousel').addEventListener('mouseleave',startAuto);
+
+  goTo(0);
+  startAuto();
+})();
+</script>
+</body>
+</html>
