@@ -671,22 +671,18 @@ footer ul a:hover{color:var(--gold-soft);padding-left:6px}
   <div class="section-head reveal">
     <span class="eyebrow">டிஜிட்டல் நூலகம்</span>
     <h2>உங்கள் தமிழ் நூலகம்</h2>
-    <p>100க்கும் மேற்பட்ட நூல்களை இலவசமாக படியுங்கள் அல்லது பதிவிறக்கம் செய்யுங்கள்.</p>
+    <p id="lib-desc">நூல்கள் ஏற்றுகிறது...</p>
   </div>
   <div class="library-toolbar reveal">
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--stone)" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="text" placeholder="நூல் தலைப்பு அல்லது ஆசிரியர் தேடவும்...">
+      <input type="text" id="lib-search" placeholder="நூல் தலைப்பு தேடவும்...">
     </div>
     <div class="filter-chips" id="filter-chips">
-      <button class="chip active" data-cat="all">அனைத்தும்</button>
-      <button class="chip" data-cat="sangam">சங்க இலக்கியம்</button>
-      <button class="chip" data-cat="epic">காப்பியங்கள்</button>
-      <button class="chip" data-cat="devotional">பக்தி இலக்கியம்</button>
-      <button class="chip" data-cat="grammar">இலக்கணம்</button>
-      <button class="chip" data-cat="philosophy">தத்துவம்</button>
+      <button class="chip active" data-cat="all">ஏற்றுகிறது...</button>
     </div>
   </div>
+  <div style="font-size:13px;color:var(--stone);margin-bottom:20px;text-align:right" id="lib-result-info"></div>
   <div class="grid grid-4" id="book-grid"></div>
   <div class="pagination" id="pagination"></div>
 </section>
@@ -1017,6 +1013,208 @@ const counterObs = new IntersectionObserver(entries=>{
   });
 },{threshold:.5});
 counters.forEach(c=>counterObs.observe(c));
+
+/* ============ DIGITAL LIBRARY FROM GOOGLE SHEETS ============ */
+(function(){
+  const SHEET_ID = "1OxRQsByTZB9nCHq5jQEkiddFz5vVZzi7No_iclEBerA";
+  const CSV_URL  = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
+  const PER_PAGE = 12;
+
+  const CATS = {
+    "மஹாபாரதம்": ["மஹாபாரத","மகாபாரத"],
+    "ஜோதிடம்":   ["ஜோதிட"],
+    "வைத்தியம்": ["வைத்திய","மருத்துவ","ஹோமியோ","மருந்து"],
+    "யோகா":      ["யோக"],
+    "தத்துவம்":  ["தத்துவ"],
+    "சாஸ்திரம்": ["சாஸ்திர","சூத்திர","வாஸ்து"],
+    "அகத்தியர்": ["அகத்தியர்","அகத்திய"],
+    "புராணம்":   ["புரான","புராண"],
+    "வேதம்":     ["வேத","மந்திர"],
+    "சித்தர்":   ["சித்த"],
+    "ஆன்மிகம்": ["ஆன்மிக","பக்தி","திருக்குறள்"],
+  };
+
+  const PALETTES = {
+    "மஹாபாரதம்": ["#5C4033","#3C2A20"],
+    "ஜோதிடம்":   ["#1A3A5C","#0D2137"],
+    "வைத்தியம்": ["#2D5A3D","#1A3827"],
+    "யோகா":      ["#4A3566","#2D1F44"],
+    "தத்துவம்":  ["#5C4A20","#3C3010"],
+    "சாஸ்திரம்": ["#5C2020","#3C1010"],
+    "அகத்தியர்": ["#20405C","#10283C"],
+    "புராணம்":   ["#4A5C20","#2E3C10"],
+    "வேதம்":     ["#5C4033","#3C2A1A"],
+    "சித்தர்":   ["#3C2060","#200A40"],
+    "ஆன்மிகம்": ["#5C3320","#3C1A10"],
+    "பொது":      ["#3C3C3C","#242424"],
+  };
+
+  function makeCover(title, cat) {
+    const [c1,c2] = PALETTES[cat] || PALETTES["பொது"];
+    const ch = title.charAt(0) || "த";
+    const id = 'sv'+Math.random().toString(36).slice(2,7);
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <defs>
+    <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${c1}"/>
+      <stop offset="100%" stop-color="${c2}"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="200" fill="url(#${id})"/>
+  <rect x="0" y="0" width="300" height="3" fill="#D4A017" opacity="0.7"/>
+  <rect x="0" y="197" width="300" height="3" fill="#D4A017" opacity="0.4"/>
+  <circle cx="150" cy="88" r="54" fill="none" stroke="#D4A017" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="150" cy="88" r="38" fill="none" stroke="#D4A017" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="50%" y="48%" font-family="Noto Sans Tamil,serif" font-size="58" fill="#D4A017" fill-opacity="0.88" text-anchor="middle" dominant-baseline="middle">${ch}</text>
+  <text x="50%" y="81%" font-family="Noto Sans Tamil,sans-serif" font-size="10.5" fill="#FDFBF6" fill-opacity="0.5" text-anchor="middle">${cat}</text>
+</svg>`);
+  }
+
+  let allBooks=[], filtered=[], page=1, activeCat='all';
+
+  const grid       = document.getElementById('book-grid');
+  const pagEl      = document.getElementById('pagination');
+  const chipsEl    = document.getElementById('filter-chips');
+  const searchEl   = document.getElementById('lib-search');
+  const descEl     = document.getElementById('lib-desc');
+  const infoEl     = document.getElementById('lib-result-info');
+
+  // Loading spinner
+  grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:70px 0;color:var(--stone)">
+    <div style="width:46px;height:46px;border:3px solid var(--beige);border-top-color:var(--gold);border-radius:50%;animation:libspin .9s linear infinite;margin:0 auto 18px"></div>
+    <style>@keyframes libspin{to{transform:rotate(360deg)}}</style>
+    <p style="font-family:'Noto Sans Tamil',sans-serif;font-size:15px">நூல்கள் ஏற்றுகிறது...</p>
+  </div>`;
+
+  fetch(CSV_URL)
+    .then(r=>{ if(!r.ok) throw new Error(); return r.text(); })
+    .then(csv=>{
+      allBooks = parseCSV(csv);
+      // update page copy
+      if(descEl) descEl.textContent = `${allBooks.length.toLocaleString('ta-IN')}க்கும் மேற்பட்ட நூல்களை இலவசமாக படியுங்கள் அல்லது பதிவிறக்கம் செய்யுங்கள்.`;
+      // update hero stat
+      const heroStat = document.querySelector('[data-target="100"]');
+      if(heroStat) heroStat.dataset.target = allBooks.length;
+      buildFilters();
+      applyFilters();
+    })
+    .catch(()=>{
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:70px 0;color:var(--stone)">
+        <p style="font-family:'Noto Sans Tamil',sans-serif;font-size:16px">நூல்கள் ஏற்ற முடியவில்லை</p>
+        <p style="font-size:13px;margin-top:10px">Google Sheet → Share → Anyone with the link → Viewer என்று அமைக்கவும்.</p>
+      </div>`;
+      if(descEl) descEl.textContent = '';
+    });
+
+  function parseCSV(csv){
+    const lines = csv.trim().split('\n');
+    const hdrs  = lines[0].split(',').map(h=>h.trim().replace(/^"|"$/g,''));
+    const books = [];
+    for(let i=1;i<lines.length;i++){
+      const row = splitRow(lines[i]);
+      if(row.length<3) continue;
+      const o={};
+      hdrs.forEach((h,idx)=>{ o[h]=(row[idx]||'').trim().replace(/^"|"$/g,''); });
+      if(o.title){ o.category=detect(o.title); books.push(o); }
+    }
+    return books;
+  }
+  function splitRow(line){
+    const r=[]; let cur=''; let q=false;
+    for(let i=0;i<line.length;i++){
+      if(line[i]==='"'){q=!q;continue;}
+      if(line[i]===','&&!q){r.push(cur);cur='';continue;}
+      cur+=line[i];
+    }
+    r.push(cur); return r;
+  }
+  function detect(t){
+    for(const [cat,kws] of Object.entries(CATS)){ if(kws.some(k=>t.includes(k))) return cat; }
+    return 'பொது';
+  }
+
+  function buildFilters(){
+    const counts={};
+    allBooks.forEach(b=>{ counts[b.category]=(counts[b.category]||0)+1; });
+    const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+    chipsEl.innerHTML=`<button class="chip active" data-cat="all">அனைத்தும் (${allBooks.length})</button>`;
+    sorted.forEach(([cat,cnt])=>{
+      const btn=document.createElement('button');
+      btn.className='chip'; btn.dataset.cat=cat;
+      btn.textContent=`${cat} (${cnt})`;
+      chipsEl.appendChild(btn);
+    });
+    chipsEl.querySelectorAll('.chip').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        chipsEl.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat=btn.dataset.cat; page=1; applyFilters();
+      });
+    });
+  }
+
+  function applyFilters(){
+    const q=(searchEl?searchEl.value.trim().toLowerCase():'');
+    filtered=allBooks.filter(b=>{
+      const mc=activeCat==='all'||b.category===activeCat;
+      const ms=!q||b.title.toLowerCase().includes(q);
+      return mc&&ms;
+    });
+    page=1; render();
+  }
+  if(searchEl) searchEl.addEventListener('input',()=>{ page=1; applyFilters(); });
+
+  function render(){
+    if(infoEl) infoEl.textContent=`${filtered.length} நூல்கள் காட்டப்படுகின்றன`;
+    if(filtered.length===0){
+      grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:70px 0;color:var(--stone)">
+        <p style="font-family:'Noto Sans Tamil',sans-serif;font-size:16px">நூல்கள் கிடைக்கவில்லை</p>
+        <p style="font-size:13px;margin-top:8px">வேறு வார்த்தைகளில் தேடுங்கள்</p>
+      </div>`;
+      pagEl.innerHTML=''; return;
+    }
+    const start=(page-1)*PER_PAGE;
+    const slice=filtered.slice(start,start+PER_PAGE);
+    grid.innerHTML=slice.map(b=>`
+      <div class="book-card reveal">
+        <div class="cover">
+          <img src="${makeCover(b.title,b.category)}" alt="${b.title}" loading="lazy">
+          <span class="badge">${b.category}</span>
+        </div>
+        <h4>${b.title}</h4>
+        <p class="meta">தமிழ் நூல் · PDF</p>
+        <div class="book-actions">
+          <button class="read" onclick="window.open('${b.previewLink}','_blank')">படிக்க</button>
+          <button class="dl" onclick="window.open('${b.downloadLink}','_blank')">⬇ பதிவிறக்கம்</button>
+        </div>
+      </div>`).join('');
+    refreshReveal();
+    renderPagination();
+  }
+
+  function renderPagination(){
+    const total=Math.ceil(filtered.length/PER_PAGE);
+    if(total<=1){pagEl.innerHTML='';return;}
+    let h=`<button ${page===1?'disabled':''} onclick="libPage(${page-1})">‹</button>`;
+    for(let i=1;i<=total;i++){
+      if(i===1||i===total||(i>=page-2&&i<=page+2)){
+        h+=`<button class="${i===page?'active':''}" onclick="libPage(${i})">${i}</button>`;
+      } else if(i===page-3||i===page+3){
+        h+=`<button disabled style="background:transparent;border:none;color:var(--stone)">…</button>`;
+      }
+    }
+    h+=`<button ${page===total?'disabled':''} onclick="libPage(${page+1})">›</button>`;
+    pagEl.innerHTML=h;
+  }
+
+  window.libPage=function(p){
+    const total=Math.ceil(filtered.length/PER_PAGE);
+    if(p<1||p>total) return;
+    page=p; render();
+    document.getElementById('library').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+})();
 
 /* ============ YOUTUBE CAROUSEL (swipe + autoplay) ============ */
 (function(){
